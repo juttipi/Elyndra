@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Elyndra — Isle of Shadows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TITLE SCREEN -->
+<div id="titleScreen">
+  <div class="title-content">
+    <div class="title-emblem">⚜</div>
+    <h1 class="game-title">Elyndra</h1>
+    <p class="game-subtitle">Isle of Shadows</p>
+    <button class="start-btn" id="startBtn">Begin Your Journey</button>
+    <p class="title-hint">WASD move · Space attack · Q heal · E arrow · R blast · F interact</p>
+  </div>
+</div>
+
+<!-- CHARACTER SELECT SCREEN -->
+<div id="charSelectScreen" class="hidden">
+  <div class="cs-bg"></div>
+  <div class="cs-content">
+    <h1 class="cs-title">Choose Your Hero</h1>
+    <p class="cs-subtitle">Four bloodlines walk the shores of Elyndra</p>
+
+    <div class="cs-grid">
+
+      <div class="cs-card" data-race="dragonite">
+        <div class="cs-portrait-wrap">
+          <canvas class="cs-portrait" data-race="dragonite" width="120" height="140"></canvas>
+        </div>
+        <div class="cs-name" style="color:#ef4444">🐉 Dragonite</div>
+        <div class="cs-tag">Half-Dragon Brawler</div>
+        <div class="cs-lore">"Born of dragon and mortal blood. Your scales are armor, your breath, fire."</div>
+        <div class="cs-stats">
+          <div class="cs-stat"><span>HP</span><b style="color:#22c55e">+30</b></div>
+          <div class="cs-stat"><span>MP</span><b style="color:#ef4444">-20</b></div>
+          <div class="cs-stat"><span>ATK</span><b style="color:#22c55e">+5</b></div>
+          <div class="cs-stat"><span>DEF</span><b style="color:#22c55e">+3</b></div>
+        </div>
+        <div class="cs-ability">✨ <b>Fire Breath</b> — wide cone, burns over time</div>
+        <button class="cs-btn" data-race="dragonite">Choose Dragonite</button>
+      </div>
+
+      <div class="cs-card" data-race="spirit">
+        <div class="cs-portrait-wrap">
+          <canvas class="cs-portrait" data-race="spirit" width="120" height="140"></canvas>
+        </div>
+        <div class="cs-name" style="color:#67e8f9">🐺 Spirit Walker</div>
+        <div class="cs-tag">Phasing Stalker</div>
+        <div class="cs-lore">"You are not fully here. Your wolf-form drifts between worlds, hunting what others cannot see."</div>
+        <div class="cs-stats">
+          <div class="cs-stat"><span>HP</span><b>0</b></div>
+          <div class="cs-stat"><span>MP</span><b style="color:#22c55e">+10</b></div>
+          <div class="cs-stat"><span>ATK</span><b style="color:#22c55e">+2</b></div>
+          <div class="cs-stat"><span>DEF</span><b style="color:#ef4444">-2</b></div>
+        </div>
+        <div class="cs-ability">✨ <b>Phase Shift</b> — invulnerable dash + crit on next hit</div>
+        <button class="cs-btn" data-race="spirit">Choose Spirit Walker</button>
+      </div>
+
+      <div class="cs-card" data-race="human">
+        <div class="cs-portrait-wrap">
+          <canvas class="cs-portrait" data-race="human" width="120" height="140"></canvas>
+        </div>
+        <div class="cs-name" style="color:#f0c84a">🧑 Humanoid</div>
+        <div class="cs-tag">The Versatile</div>
+        <div class="cs-lore">"No magical heritage, no ancient bloodline. Just steel, wit, and the will to survive."</div>
+        <div class="cs-stats">
+          <div class="cs-stat"><span>HP</span><b style="color:#22c55e">+10</b></div>
+          <div class="cs-stat"><span>MP</span><b style="color:#22c55e">+5</b></div>
+          <div class="cs-stat"><span>ATK</span><b style="color:#22c55e">+2</b></div>
+          <div class="cs-stat"><span>DEF</span><b style="color:#22c55e">+2</b></div>
+        </div>
+        <div class="cs-ability">✨ <b>Adaptable</b> — all cooldowns 20% faster</div>
+        <button class="cs-btn" data-race="human">Choose Humanoid</button>
+      </div>
+
+      <div class="cs-card" data-race="fairy">
+        <div class="cs-portrait-wrap">
+          <canvas class="cs-portrait" data-race="fairy" width="120" height="140"></canvas>
+        </div>
+        <div class="cs-name" style="color:#a855f7">🧚 Elven Fairy</div>
+        <div class="cs-tag">Dark Sorceress</div>
+        <div class="cs-lore">"Tiny, ancient, and steeped in forbidden magicks. Your spells crack the very fabric of the void."</div>
+        <div class="cs-stats">
+          <div class="cs-stat"><span>HP</span><b style="color:#ef4444">-30</b></div>
+          <div class="cs-stat"><span>MP</span><b style="color:#22c55e">+50</b></div>
+          <div class="cs-stat"><span>ATK</span><b style="color:#22c55e">+8</b></div>
+          <div class="cs-stat"><span>DEF</span><b style="color:#ef4444">-3</b></div>
+        </div>
+        <div class="cs-ability">✨ <b>Shadow Bolt</b> — homing void missile, replaces arrow</div>
+        <button class="cs-btn" data-race="fairy">Choose Fairy</button>
+      </div>
+
+    </div>
+    <button class="cs-back" id="csBack">← Back to Title</button>
+  </div>
+</div>
+
+<!-- GAME UI - hidden initially -->
+<div id="gameContainer" class="hidden">
+
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="hud hud-topleft">
+    <div class="hud-portrait">
+      <canvas id="portraitCanvas" width="56" height="56"></canvas>
+    </div>
+    <div class="hud-stats">
+      <div class="char-name">Elyndra <span id="charLevel">Lv 1</span></div>
+      <div class="stat-row">
+        <span class="stat-label">HP</span>
+        <div class="bar-wrap"><div class="bar-fill bar-hp" id="barHP" style="width:100%"></div></div>
+        <span class="stat-val" id="valHP">100/100</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">MP</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mp" id="barMP" style="width:100%"></div></div>
+        <span class="stat-val" id="valMP">60/60</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">XP</span>
+        <div class="bar-wrap"><div class="bar-fill bar-xp" id="barXP" style="width:0%"></div></div>
+        <span class="stat-val" id="valXP">0/100</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud hud-topright">
+    <canvas id="minimapCanvas" width="150" height="150"></canvas>
+    <div class="minimap-label" id="zoneLabel">Sylvan Glade</div>
+  </div>
+
+  <div class="hud hud-bottom">
+    <div class="ability" title="Attack"><div class="ability-icon">⚔</div><div class="ability-key">SPC</div><div class="cooldown-overlay" id="cdAttack"></div></div>
+    <div class="ability" title="Heal"><div class="ability-icon">💚</div><div class="ability-key">Q</div><div class="cooldown-overlay" id="cdHeal"></div></div>
+    <div class="ability" title="Arrow"><div class="ability-icon">🏹</div><div class="ability-key">E</div><div class="cooldown-overlay" id="cdArrow"></div></div>
+    <div class="ability" title="Blast"><div class="ability-icon">✨</div><div class="ability-key">R</div><div class="cooldown-overlay" id="cdBlast"></div></div>
+  </div>
+
+  <div class="hud hud-inventory">
+    <div class="inv-title">Inventory <span id="goldDisplay">🪙 50</span></div>
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
+
+  <div class="hud hud-log">
+    <div class="log-title">Combat Log</div>
+    <div id="combatLog"></div>
+  </div>
+
+  <div id="zoneTransition" class="zone-transition hidden">
+    <div class="zone-name-big" id="zoneBigName"></div>
+  </div>
+
+  <div id="lootPopup" class="modal hidden">
+    <div class="modal-title">⚔ Item Dropped</div>
+    <div class="loot-icon" id="lootIcon"></div>
+    <div class="loot-name" id="lootName"></div>
+    <div class="loot-stats" id="lootStats"></div>
+    <button class="modal-btn" id="btnCollect">Take</button>
+    <button class="modal-btn modal-btn-alt" id="btnSkip">Leave</button>
+  </div>
+
+  <div id="shopPanel" class="modal shop-modal hidden">
+    <div class="modal-title" id="shopTitle">🛒 Merchant</div>
+    <div class="shop-greeting" id="shopGreeting">"Welcome, traveler..."</div>
+    <div class="shop-gold">Your Gold: <span id="shopGold">🪙 0</span></div>
+    <div class="shop-items" id="shopItems"></div>
+    <button class="modal-btn" id="btnCloseShop">Leave Shop</button>
+  </div>
+
+  <!-- Crafting modal -->
+  <div id="craftPanel" class="modal craft-modal hidden">
+    <div class="modal-title">⚒️ Master Tobian's Forge</div>
+    <div class="shop-greeting" id="craftGreeting">"Bring me materials, friend."</div>
+    <div class="craft-list" id="craftList"></div>
+    <button class="modal-btn" id="btnCloseCraft">Leave Forge</button>
+  </div>
+
+  <div id="interactPrompt" class="interact-prompt hidden">
+    <span class="int-key">F</span> <span id="interactText">Enter</span>
+  </div>
+
+  <div id="dmgNumbers"></div>
+
+  <div class="controls-hint">WASD · Space Atk · Q Heal · E Arrow · R Blast · F Interact</div>
+</div>
+
+<script>
+window.addEventListener('error', function(e) {
+  var box = document.createElement('div');
+  box.style.cssText = 'position:fixed;top:10px;left:10px;right:10px;background:#400;color:#fff;padding:15px;font-family:monospace;font-size:13px;z-index:99999;border:2px solid #f00;white-space:pre-wrap';
+  box.textContent = 'JS ERROR: ' + e.message + '\nat ' + (e.filename || '?') + ':' + (e.lineno || '?');
+  document.body.appendChild(box);
+});
+</script>
+<script src="game.js"></script>
+</body>
+</html>
